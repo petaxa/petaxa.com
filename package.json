@@ -1,0 +1,31 @@
+{
+  "name": "petaxa-fireside",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp build",
+    "check": "vp check",
+    "test": "vp test run",
+    "preview": "vp preview",
+    "export:firewood": "node scripts/export-firewood.ts"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "@tresjs/core": "5.12.0",
+    "three": "0.187.0",
+    "vue": "3.5.42"
+  },
+  "devDependencies": {
+    "@ox-content/napi": "^3.10.0",
+    "@types/node": "26.6.5",
+    "@types/three": "0.185.4",
+    "@vizejs/native": "0.797.0",
+    "@vizejs/vite-plugin": "0.797.0",
+    "typescript": "~7.0.2",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
+    "vite-plus": "1.8.0"
+  },
+  "packageManager": "pnpm@12.23.0"
+}

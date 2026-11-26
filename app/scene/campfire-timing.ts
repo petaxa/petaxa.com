@@ -1,0 +1,2 @@
+export const CAMPFIRE_PANEL_MS = 180;
+export const CAMPFIRE_CAMERA_RECENTER_MS = 1080;
