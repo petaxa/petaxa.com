@@ -4,3 +4,4 @@ dist/
 *.zip
 .pnpm-store/
 .vize/
+.cloudflare/
