@@ -46,7 +46,7 @@ const loaded = ref(new Set<string>());
               <time :datetime="new Date(item.created * 1000).toISOString()">{{
                 dates.format(item.created * 1000)
               }}</time>
-              <span class="url">{{ item.url.replace(/^https:\/\//, "") }}</span>
+              <span class="title">{{ item.title }}</span>
               <span v-if="item.comment" class="comment">{{ item.comment }}</span>
             </span>
           </a>
@@ -118,7 +118,7 @@ time {
   opacity: 0.72;
   font-variant-numeric: tabular-nums;
 }
-.url,
+.title,
 button {
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -127,7 +127,7 @@ button {
   font-size: 0.9em;
   margin-top: 0.15em;
 }
-a:hover .url,
+a:hover .title,
 button:hover {
   color: #d9aa79;
 }

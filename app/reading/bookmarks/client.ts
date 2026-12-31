@@ -3,6 +3,7 @@ const MAX_ITEMS = 50;
 export interface Bookmark {
   id: string;
   url: string;
+  title: string;
   created: number;
   comment: string;
   image: string | null;
@@ -34,7 +35,7 @@ export function parseBookmarks(data: unknown): Bookmark[] {
   const seen = new Set<string>();
   for (const entry of data.bookmarks.slice(0, MAX_ITEMS)) {
     if (!entry || typeof entry !== "object") continue;
-    const { id, url, created, comment, image } = entry as Partial<Bookmark>;
+    const { id, url, title, created, comment, image } = entry as Partial<Bookmark>;
     const href = publicUrl(url);
     if (
       !href ||
@@ -47,7 +48,14 @@ export function parseBookmarks(data: unknown): Bookmark[] {
       typeof comment !== "string"
     )
       continue;
-    items.push({ id, url: href, created, comment, image: publicUrl(image) });
+    items.push({
+      id,
+      url: href,
+      title: typeof title === "string" && title.trim() ? title.trim() : href,
+      created,
+      comment,
+      image: publicUrl(image),
+    });
     seen.add(id);
   }
   return items;
