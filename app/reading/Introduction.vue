@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted } from "vue";
 import AccountLinks from "./AccountLinks.vue";
+import Bookmarks from "./bookmarks/Bookmarks.vue";
 import { articles } from "./articles";
 import IntroductionCopy from "./intro.md";
 import { talks } from "./talks";
@@ -30,6 +31,7 @@ onMounted(() => {
           <a :href="talk.url" target="_blank" rel="noopener">{{ talk.title }}</a>
         </li>
       </ul>
+      <Bookmarks />
     </article>
   </main>
 </template>
